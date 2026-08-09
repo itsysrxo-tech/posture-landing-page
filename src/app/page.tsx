@@ -161,7 +161,7 @@ export default function LandingPage() {
           </p>
           <div className="mx-auto overflow-hidden rounded-2xl shadow-md">
             <div className="relative aspect-[4/3] w-full bg-[#f0f6ff]">
-              <Image src={PRODUCT_IMG} alt="طفل مغربي كيقرا على المكتب" fill className="object-cover opacity-80" sizes="(max-width: 768px) 90vw, 500px" />
+              <Image src="/gemini-1.png" alt="طفل مغربي كيقرا على المكتب" fill className="object-cover" sizes="(max-width: 768px) 90vw, 500px" />
             </div>
           </div>
         </div>
@@ -180,7 +180,7 @@ export default function LandingPage() {
           </p>
 
           <div className="relative mx-auto mb-6 aspect-square w-full max-w-[280px] overflow-hidden rounded-2xl shadow-lg">
-            <Image src={PRODUCT_IMG} alt="المنتج" fill className="object-cover" sizes="280px" />
+            <Image src="/gemini-2.png" alt="المنتج" fill className="object-cover" sizes="280px" />
           </div>
 
           <div className="mb-6 flex flex-col gap-3 text-base font-semibold text-[#1a1f3d]">
@@ -258,8 +258,13 @@ export default function LandingPage() {
           <p className="mb-6 text-base leading-relaxed text-[#b0b8d6]">
             صممنا هاد الصفحة باش نوريك كيفاش المنتج كيستعمل فالحياة اليومية، بطريقة بسيطة وعملية.
           </p>
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-xs overflow-hidden rounded-2xl shadow-xl">
-            <Image src={PRODUCT_IMG} alt="مكتب منظم مع المنتج" fill className="object-cover" sizes="(max-width: 768px) 80vw, 320px" />
+          <div className="grid grid-cols-2 gap-3">
+            <div className="relative aspect-square overflow-hidden rounded-2xl shadow-lg">
+              <Image src="/gemini-1.png" alt="المنتج فالمكتب" fill className="object-cover" sizes="(max-width: 768px) 45vw, 200px" />
+            </div>
+            <div className="relative aspect-square overflow-hidden rounded-2xl shadow-lg">
+              <Image src="/gemini-2.png" alt="استعمال المنتج" fill className="object-cover" sizes="(max-width: 768px) 45vw, 200px" />
+            </div>
           </div>
         </div>
       </section>
