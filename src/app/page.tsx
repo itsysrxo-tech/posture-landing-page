@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 
 const PRODUCT_IMG = '/product.png';
@@ -18,6 +18,18 @@ export default function LandingPage() {
     address: '',
   });
   const [submitted, setSubmitted] = useState(false);
+  const [liveCount, setLiveCount] = useState(20);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setLiveCount((prev) => {
+        const change = Math.random() > 0.5 ? 1 : -1;
+        const next = prev + change;
+        return next >= 14 && next <= 27 ? next : prev;
+      });
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,7 +68,7 @@ export default function LandingPage() {
             القابل للتعديل.
           </p>
 
-          <div className="relative mx-auto mb-4 aspect-[4/5] w-full max-w-xs overflow-hidden rounded-2xl shadow-lg">
+          <div className="relative mx-auto mb-4 aspect-square w-full max-w-xs overflow-hidden rounded-2xl shadow-lg">
             <Image
               src={PRODUCT_IMG}
               alt="Correcteur de Posture pour Enfants – دعم مكتب القراية"
@@ -65,6 +77,16 @@ export default function LandingPage() {
               priority
               sizes="(max-width: 768px) 80vw, 320px"
             />
+          </div>
+
+          <div className="mb-3 flex items-center justify-center gap-4">
+            <span className="flex items-center gap-1.5 rounded-full bg-green-50 px-3 py-1.5 text-xs font-bold text-green-700">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75"></span>
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500"></span>
+              </span>
+              {liveCount} شخص كيشوف هاد المنتج دابا
+            </span>
           </div>
 
           <div className="mb-4">
@@ -291,7 +313,16 @@ export default function LandingPage() {
           >
             اطلب دابا
           </button>
-          <p className="mt-4 text-xs text-[#888]">الكمية كتختلف حسب المخزون.</p>
+          <div className="mb-4 flex items-center justify-center gap-2">
+            <span className="flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1.5 text-xs font-bold text-red-600">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75"></span>
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500"></span>
+              </span>
+              المخزون كينقص بسرعة!
+            </span>
+          </div>
+          <p className="mt-2 text-xs text-[#888]">الكمية كتختلف حسب المخزون.</p>
         </div>
       </section>
 
