@@ -105,7 +105,7 @@ export default function LandingPage() {
           </div>
 
           <div className="mb-5 flex flex-col items-center gap-1.5 text-sm font-medium">
-            <span className="font-bold text-green-700">🚚 التوصيل شامل</span>
+            <span className="font-bold text-green-700">🚚 التوصيل فابور</span>
             <span>💵 الدفع عند الاستلام</span>
             <span>🇲🇦 التوصيل لجميع مدن المغرب</span>
           </div>
@@ -121,7 +121,7 @@ export default function LandingPage() {
         {/* ORDER FORM right below hero image */}
         <div id="order-form" className="mx-auto max-w-lg px-4 pb-8">
           <h2 className="mb-4 text-center text-lg font-extrabold text-[#1a1f3d]">
-            طلبك كيحتاج غير دقيقة 👇
+            طلبك كيحتاج غير 10 ثواني 👇
           </h2>
           <form onSubmit={handleSubmit} className="rounded-2xl bg-white p-5 shadow-md">
             <div className="mb-3">
@@ -313,7 +313,7 @@ export default function LandingPage() {
             <span className="text-4xl font-black text-[#1a1f3d] md:text-5xl">149 DH</span>
           </div>
           <div className="mb-6 flex flex-col items-center gap-2 text-base font-medium">
-            <span className="font-bold text-green-700">🚚 التوصيل شامل</span>
+            <span className="font-bold text-green-700">🚚 التوصيل فابور</span>
             <span>💵 الدفع عند الاستلام</span>
             <span>🇲🇦 التوصيل داخل المغرب</span>
           </div>
