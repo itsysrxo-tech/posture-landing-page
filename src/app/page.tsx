@@ -94,8 +94,18 @@ export default function LandingPage() {
             <span className="text-lg font-semibold text-[#3a4068]">فقط</span>
           </div>
 
-          <div className="mb-5 flex flex-col items-center gap-1.5 text-sm font-medium text-[#3a4068]">
-            <span>🚚 التوصيل شامل</span>
+          <div className="mb-3 flex items-center justify-center">
+            <span className="flex items-center gap-1.5 rounded-full bg-red-100 px-4 py-2 text-sm font-extrabold text-red-600">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75"></span>
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-red-500"></span>
+              </span>
+              غير 10 فالمخزون!
+            </span>
+          </div>
+
+          <div className="mb-5 flex flex-col items-center gap-1.5 text-sm font-medium">
+            <span className="font-bold text-green-700">🚚 التوصيل شامل</span>
             <span>💵 الدفع عند الاستلام</span>
             <span>🇲🇦 التوصيل لجميع مدن المغرب</span>
           </div>
@@ -302,8 +312,8 @@ export default function LandingPage() {
           <div className="mb-5">
             <span className="text-4xl font-black text-[#1a1f3d] md:text-5xl">149 DH</span>
           </div>
-          <div className="mb-6 flex flex-col items-center gap-2 text-base font-medium text-[#3a4068]">
-            <span>🚚 التوصيل شامل</span>
+          <div className="mb-6 flex flex-col items-center gap-2 text-base font-medium">
+            <span className="font-bold text-green-700">🚚 التوصيل شامل</span>
             <span>💵 الدفع عند الاستلام</span>
             <span>🇲🇦 التوصيل داخل المغرب</span>
           </div>
@@ -313,16 +323,15 @@ export default function LandingPage() {
           >
             اطلب دابا
           </button>
-          <div className="mb-4 flex items-center justify-center gap-2">
-            <span className="flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1.5 text-xs font-bold text-red-600">
-              <span className="relative flex h-2 w-2">
+          <div className="mb-4 flex items-center justify-center">
+            <span className="flex items-center gap-1.5 rounded-full bg-red-100 px-4 py-2 text-sm font-extrabold text-red-600">
+              <span className="relative flex h-2.5 w-2.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75"></span>
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500"></span>
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-red-500"></span>
               </span>
-              المخزون كينقص بسرعة!
+              غير 10 فالمخزون!
             </span>
           </div>
-          <p className="mt-2 text-xs text-[#888]">الكمية كتختلف حسب المخزون.</p>
         </div>
       </section>
 
