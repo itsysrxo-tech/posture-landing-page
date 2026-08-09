@@ -1,0 +1,714 @@
+     1→'use client';
+     2→
+     3→import { useState } from 'react';
+     4→import Image from 'next/image';
+     5→
+     6→function scrollToForm() {
+     7→  const el = document.getElementById('order-form');
+     8→  if (el) el.scrollIntoView({ behavior: 'smooth' });
+     9→}
+    10→
+    11→export default function LandingPage() {
+    12→  const [formData, setFormData] = useState({
+    13→    name: '',
+    14→    phone: '',
+    15→    city: '',
+    16→    address: '',
+    17→    color: 'أزرق',
+    18→  });
+    19→  const [submitted, setSubmitted] = useState(false);
+    20→
+    21→  const handleSubmit = (e: React.FormEvent) => {
+    22→    e.preventDefault();
+    23→    setSubmitted(true);
+    24→  };
+    25→
+    26→  return (
+    27→    <div className="min-h-screen pb-20 md:pb-0">
+    28→      {/* =============================== */}
+    29→      {/* 1. HERO SECTION */}
+    30→      {/* =============================== */}
+    31→      <section className="relative overflow-hidden bg-gradient-to-b from-[#f0f6ff] to-white">
+    32→        <div className="mx-auto max-w-lg px-4 pt-8 pb-6 text-center">
+    33→          <h1 className="mb-4 text-2xl font-extrabold leading-tight text-[#1a1f3d] md:text-3xl">
+    34→            وليدك كيبقى منحني فوق الدفتر ملي كيقرا؟ 📚
+    35→          </h1>
+    36→          <p className="mb-5 text-base font-medium leading-relaxed text-[#3a4068]">
+    37→            خلي وقت القراية أكثر راحة وتنظيمًا مع{' '}
+    38→            <span className="font-bold text-[#1a1f3d]">
+    39→              Correcteur de Posture
+    40→            </span>{' '}
+    41→            القابل للتعديل.
+    42→          </p>
+    43→
+    44→          <div className="relative mx-auto mb-5 aspect-[4/5] w-full max-w-xs overflow-hidden rounded-2xl shadow-lg">
+    45→            <Image
+    46→              src="/product.webp"
+    47→              alt="Correcteur de Posture pour Enfants – دعم مكتب القراية"
+    48→              fill
+    49→              className="object-cover"
+    50→              priority
+    51→              sizes="(max-width: 768px) 80vw, 320px"
+    52→            />
+    53→          </div>
+    54→
+    55→          <div className="mb-5">
+    56→            <span className="text-3xl font-black text-[#1a1f3d] md:text-4xl">
+    57→              149 DH{' '}
+    58→            </span>
+    59→            <span className="text-lg font-semibold text-[#3a4068]">فقط</span>
+    60→          </div>
+    61→
+    62→          <div className="mb-5 flex flex-col items-center gap-1.5 text-sm font-medium text-[#3a4068]">
+    63→            <span>🚚 التوصيل شامل</span>
+    64→            <span>💵 الدفع عند الاستلام</span>
+    65→            <span>🇲🇦 التوصيل لجميع مدن المغرب</span>
+    66→          </div>
+    67→
+    68→          <button
+    69→            onClick={scrollToForm}
+    70→            className="w-full max-w-sm rounded-2xl bg-[#e63946] px-8 py-4 text-xl font-extrabold text-white shadow-lg transition-all hover:bg-[#c1303c] active:scale-[0.98]"
+    71→          >
+    72→            اطلب دابا بـ 149 DH
+    73→          </button>
+    74→        </div>
+    75→      </section>
+    76→
+    77→      {/* =============================== */}
+    78→      {/* 2. PROBLEM SECTION */}
+    79→      {/* =============================== */}
+    80→      <section className="bg-white py-10">
+    81→        <div className="mx-auto max-w-lg px-4">
+    82→          <h2 className="mb-4 text-center text-xl font-extrabold text-[#1a1f3d] md:text-2xl">
+    83→            القراية على المكتب كتحتاج وضعية منظمة
+    84→          </h2>
+    85→          <p className="mx-auto mb-6 max-w-md text-center text-base leading-relaxed text-[#3a4068]">
+    86→            منين الطفل كيبقى مركز فالقراية والكتابة، مهم يكون المكتب مرتب ووضعية
+    87→            الجلوس مناسبة. هاد الدعم كيساعد على تنظيم مكانية الجلوس أثناء استعمال
+    88→            المكتب.
+    89→          </p>
+    90→          <div className="mx-auto overflow-hidden rounded-2xl shadow-md">
+    91→            <div className="relative aspect-[4/3] w-full bg-[#f0f6ff]">
+    92→              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-[#3a4068]">
+    93→                <Image
+    94→                  src="/product.webp"
+    95→                  alt="طفل مغربي كيقرا على المكتب"
+    96→                  fill
+    97→                  className="object-cover opacity-80"
+    98→                  sizes="(max-width: 768px) 90vw, 500px"
+    99→                />
+   100→              </div>
+   101→            </div>
+   102→          </div>
+   103→        </div>
+   104→      </section>
+   105→
+   106→      {/* =============================== */}
+   107→      {/* 3. PRODUCT SOLUTION */}
+   108→      {/* =============================== */}
+   109→      <section className="bg-[#f0f6ff] py-10">
+   110→        <div className="mx-auto max-w-lg px-4 text-center">
+   111→          <h2 className="mb-4 text-xl font-extrabold text-[#1a1f3d] md:text-2xl">
+   112→            الحل البسيط لمكتب القراية 📚
+   113→          </h2>
+   114→          <p className="mb-6 text-base leading-relaxed text-[#3a4068]">
+   115→            <span className="font-bold">Correcteur de Posture</span> كيثبت فحافة
+   116→            المكتب وكيعطي للطفل نقطة دعم أمامية أثناء القراية والكتابة.
+   117→          </p>
+   118→
+   119→          <div className="relative mx-auto mb-6 aspect-square w-full max-w-[280px] overflow-hidden rounded-2xl shadow-lg">
+   120→            <Image
+   121→              src="/product.webp"
+   122→              alt="المنتج ثابت على المكتب"
+   123→              fill
+   124→              className="object-cover"
+   125→              sizes="280px"
+   126→            />
+   127→          </div>
+   128→
+   129→          <div className="mb-6 flex flex-col gap-3 text-base font-semibold text-[#1a1f3d]">
+   130→            <span>✅ قابل للتعديل</span>
+   131→            <span>✅ سهل التركيب</span>
+   132→            <span>✅ تصميم مريح للاستعمال أثناء القراية</span>
+   133→          </div>
+   134→
+   135→          <button
+   136→            onClick={scrollToForm}
+   137→            className="w-full max-w-sm rounded-2xl bg-[#e63946] px-8 py-4 text-xl font-extrabold text-white shadow-lg transition-all hover:bg-[#c1303c] active:scale-[0.98]"
+   138→          >
+   139→            اطلبو دابا بـ 149 DH
+   140→          </button>
+   141→        </div>
+   142→      </section>
+   143→
+   144→      {/* =============================== */}
+   145→      {/* 4. BENEFITS CARDS */}
+   146→      {/* =============================== */}
+   147→      <section className="bg-white py-10">
+   148→        <div className="mx-auto max-w-lg px-4">
+   149→          <div className="grid grid-cols-2 gap-4">
+   150→            {/* Card 1 */}
+   151→            <div className="rounded-2xl bg-[#f0f6ff] p-5 text-center shadow-sm">
+   152→              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#dceafb]">
+   153→                <svg
+   154→                  xmlns="http://www.w3.org/2000/svg"
+   155→                  className="h-6 w-6 text-[#2d6bcf]"
+   156→                  fill="none"
+   157→                  viewBox="0 0 24 24"
+   158→                  stroke="currentColor"
+   159→                  strokeWidth={2}
+   160→                >
+   161→                  <path
+   162→                    strokeLinecap="round"
+   163→                    strokeLinejoin="round"
+   164→                    d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5h-4m4 0v-4m0 4l-5-5"
+   165→                  />
+   166→                </svg>
+   167→              </div>
+   168→              <h3 className="mb-1 text-sm font-extrabold text-[#1a1f3d]">
+   169→                زاوية قابلة للتعديل
+   170→              </h3>
+   171→              <p className="text-xs leading-relaxed text-[#3a4068]">
+   172→                عدل الوضعية حسب المكتب وطريقة استعمال الطفل.
+   173→              </p>
+   174→            </div>
+   175→
+   176→            {/* Card 2 */}
+   177→            <div className="rounded-2xl bg-[#f0f6ff] p-5 text-center shadow-sm">
+   178→              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#dceafb]">
+   179→                <svg
+   180→                  xmlns="http://www.w3.org/2000/svg"
+   181→                  className="h-6 w-6 text-[#2d6bcf]"
+   182→                  fill="none"
+   183→                  viewBox="0 0 24 24"
+   184→                  stroke="currentColor"
+   185→                  strokeWidth={2}
+   186→                >
+   187→                  <path
+   188→                    strokeLinecap="round"
+   189→                    strokeLinejoin="round"
+   190→                    d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
+   191→                  />
+   192→                </svg>
+   193→              </div>
+   194→              <h3 className="mb-1 text-sm font-extrabold text-[#1a1f3d]">
+   195→                سهل التركيب
+   196→              </h3>
+   197→              <p className="text-xs leading-relaxed text-[#3a4068]">
+   198→                كيثبت بسهولة فحافة المكتب.
+   199→              </p>
+   200→            </div>
+   201→
+   202→            {/* Card 3 */}
+   203→            <div className="rounded-2xl bg-[#f0f6ff] p-5 text-center shadow-sm">
+   204→              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#dceafb]">
+   205→                <svg
+   206→                  xmlns="http://www.w3.org/2000/svg"
+   207→                  className="h-6 w-6 text-[#2d6bcf]"
+   208→                  fill="none"
+   209→                  viewBox="0 0 24 24"
+   210→                  stroke="currentColor"
+   211→                  strokeWidth={2}
+   212→                >
+   213→                  <path
+   214→                    strokeLinecap="round"
+   215→                    strokeLinejoin="round"
+   216→                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+   217→                  />
+   218→                </svg>
+   219→              </div>
+   220→              <h3 className="mb-1 text-sm font-extrabold text-[#1a1f3d]">
+   221→                دعم أمامي مريح
+   222→              </h3>
+   223→              <p className="text-xs leading-relaxed text-[#3a4068]">
+   224→                مصمم باش يعطي دعم أثناء الكتابة والقراية.
+   225→              </p>
+   226→            </div>
+   227→
+   228→            {/* Card 4 */}
+   229→            <div className="rounded-2xl bg-[#f0f6ff] p-5 text-center shadow-sm">
+   230→              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#dceafb]">
+   231→                <svg
+   232→                  xmlns="http://www.w3.org/2000/svg"
+   233→                  className="h-6 w-6 text-[#2d6bcf]"
+   234→                  fill="none"
+   235→                  viewBox="0 0 24 24"
+   236→                  stroke="currentColor"
+   237→                  strokeWidth={2}
+   238→                >
+   239→                  <path
+   240→                    strokeLinecap="round"
+   241→                    strokeLinejoin="round"
+   242→                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+   243→                  />
+   244→                </svg>
+   245→              </div>
+   246→              <h3 className="mb-1 text-sm font-extrabold text-[#1a1f3d]">
+   247→                مناسب لمكتب القراية
+   248→              </h3>
+   249→              <p className="text-xs leading-relaxed text-[#3a4068]">
+   250→                حل عملي باش تنظم مساحة القراية ديال الطفل.
+   251→              </p>
+   252→            </div>
+   253→          </div>
+   254→        </div>
+   255→      </section>
+   256→
+   257→      {/* =============================== */}
+   258→      {/* 5. HOW IT WORKS */}
+   259→      {/* =============================== */}
+   260→      <section className="bg-[#f0f6ff] py-10">
+   261→        <div className="mx-auto max-w-lg px-4 text-center">
+   262→          <h2 className="mb-8 text-xl font-extrabold text-[#1a1f3d] md:text-2xl">
+   263→            كيفاش كيخدم؟
+   264→          </h2>
+   265→
+   266→          <div className="flex flex-col gap-6">
+   267→            {/* Step 1 */}
+   268→            <div className="flex items-start gap-4 text-right">
+   269→              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2d6bcf] text-lg font-black text-white">
+   270→                1
+   271→              </div>
+   272→              <div className="flex-1">
+   273→                <div className="relative mb-3 aspect-[4/3] w-full overflow-hidden rounded-xl shadow-md">
+   274→                  <Image
+   275→                    src="/product.webp"
+   276→                    alt="ثبتو فحافة المكتب"
+   277→                    fill
+   278→                    className="object-cover"
+   279→                    sizes="(max-width: 768px) 70vw, 300px"
+   280→                  />
+   281→                </div>
+   282→                <p className="text-base font-bold text-[#1a1f3d]">
+   283→                  ثبتو فحافة المكتب
+   284→                </p>
+   285→              </div>
+   286→            </div>
+   287→
+   288→            {/* Step 2 */}
+   289→            <div className="flex items-start gap-4 text-right">
+   290→              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2d6bcf] text-lg font-black text-white">
+   291→                2
+   292→              </div>
+   293→              <div className="flex-1">
+   294→                <div className="relative mb-3 aspect-[4/3] w-full overflow-hidden rounded-xl shadow-md">
+   295→                  <Image
+   296→                    src="/product.webp"
+   297→                    alt="عدل الزاوية"
+   298→                    fill
+   299→                    className="object-cover"
+   300→                    sizes="(max-width: 768px) 70vw, 300px"
+   301→                  />
+   302→                </div>
+   303→                <p className="text-base font-bold text-[#1a1f3d]">عدل الزاوية</p>
+   304→              </div>
+   305→            </div>
+   306→
+   307→            {/* Step 3 */}
+   308→            <div className="flex items-start gap-4 text-right">
+   309→              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2d6bcf] text-lg font-black text-white">
+   310→                3
+   311→              </div>
+   312→              <div className="flex-1">
+   313→                <div className="relative mb-3 aspect-[4/3] w-full overflow-hidden rounded-xl shadow-md">
+   314→                  <Image
+   315→                    src="/product.webp"
+   316→                    alt="بدا القراية"
+   317→                    fill
+   318→                    className="object-cover"
+   319→                    sizes="(max-width: 768px) 70vw, 300px"
+   320→                  />
+   321→                </div>
+   322→                <p className="text-base font-bold text-[#1a1f3d]">بدا القراية</p>
+   323→              </div>
+   324→            </div>
+   325→          </div>
+   326→        </div>
+   327→      </section>
+   328→
+   329→      {/* =============================== */}
+   330→      {/* 6. PRODUCT DEMONSTRATION */}
+   331→      {/* =============================== */}
+   332→      <section className="bg-white py-10">
+   333→        <div className="mx-auto max-w-lg px-4 text-center">
+   334→          <h2 className="mb-6 text-xl font-extrabold text-[#1a1f3d] md:text-2xl">
+   335→            شوف كيفاش كيركب فالمكتب
+   336→          </h2>
+   337→
+   338→          <div className="grid grid-cols-2 gap-3">
+   339→            <div className="relative aspect-square overflow-hidden rounded-xl shadow-md">
+   340→              <Image
+   341→                src="/product.webp"
+   342→                alt="المنتج مثبت على المكتب"
+   343→                fill
+   344→                className="object-cover"
+   345→                sizes="(max-width: 768px) 45vw, 200px"
+   346→              />
+   347→              <span className="absolute bottom-2 right-2 rounded-lg bg-black/60 px-2 py-1 text-xs font-semibold text-white">
+   348→                ثابت على المكتب
+   349→              </span>
+   350→            </div>
+   351→            <div className="relative aspect-square overflow-hidden rounded-xl shadow-md">
+   352→              <Image
+   353→                src="/product.webp"
+   354→                alt="آلية التعديل"
+   355→                fill
+   356→                className="object-cover"
+   357→                sizes="(max-width: 768px) 45vw, 200px"
+   358→              />
+   359→              <span className="absolute bottom-2 right-2 rounded-lg bg-black/60 px-2 py-1 text-xs font-semibold text-white">
+   360→                آلية التعديل
+   361→              </span>
+   362→            </div>
+   363→            <div className="relative aspect-square overflow-hidden rounded-xl shadow-md">
+   364→              <Image
+   365→                src="/product.webp"
+   366→                alt="الطفل كيستعمل المنتج"
+   367→                fill
+   368→                className="object-cover"
+   369→                sizes="(max-width: 768px) 45vw, 200px"
+   370→              />
+   371→              <span className="absolute bottom-2 right-2 rounded-lg bg-black/60 px-2 py-1 text-xs font-semibold text-white">
+   372→                أثناء الاستعمال
+   373→              </span>
+   374→            </div>
+   375→            <div className="relative aspect-square overflow-hidden rounded-xl shadow-md">
+   376→              <Image
+   377→                src="/product.webp"
+   378→                alt="الدعم المبطن"
+   379→                fill
+   380→                className="object-cover"
+   381→                sizes="(max-width: 768px) 45vw, 200px"
+   382→              />
+   383→              <span className="absolute bottom-2 right-2 rounded-lg bg-black/60 px-2 py-1 text-xs font-semibold text-white">
+   384→                الدعم المبطن
+   385→              </span>
+   386→            </div>
+   387→          </div>
+   388→
+   389→          <div className="relative mx-auto mt-4 aspect-[4/5] w-full max-w-xs overflow-hidden rounded-2xl shadow-lg">
+   390→            <Image
+   391→              src="/product.webp"
+   392→              alt="تركيب المنتج على المكتب"
+   393→              fill
+   394→              className="object-cover"
+   395→              sizes="(max-width: 768px) 80vw, 320px"
+   396→            />
+   397→            <span className="absolute bottom-3 right-3 rounded-lg bg-black/60 px-3 py-1.5 text-sm font-semibold text-white">
+   398→              التركيب على المكتب
+   399→            </span>
+   400→          </div>
+   401→        </div>
+   402→      </section>
+   403→
+   404→      {/* =============================== */}
+   405→      {/* 7. LIFESTYLE SECTION */}
+   406→      {/* =============================== */}
+   407→      <section className="bg-[#1a1f3d] py-10">
+   408→        <div className="mx-auto max-w-lg px-4 text-center">
+   409→          <h2 className="mb-4 text-xl font-extrabold text-white md:text-2xl">
+   410→            مكتب منظم = قراية أكثر راحة
+   411→          </h2>
+   412→          <p className="mb-6 text-base leading-relaxed text-[#b0b8d6]">
+   413→            صممنا هاد الصفحة باش نوريك كيفاش المنتج كيستعمل فالحياة اليومية،
+   414→            بطريقة بسيطة وعملية.
+   415→          </p>
+   416→          <div className="relative mx-auto aspect-[4/5] w-full max-w-xs overflow-hidden rounded-2xl shadow-xl">
+   417→            <Image
+   418→              src="/product.webp"
+   419→              alt="مكتب منظم مع المنتج"
+   420→              fill
+   421→              className="object-cover"
+   422→              sizes="(max-width: 768px) 80vw, 320px"
+   423→            />
+   424→          </div>
+   425→        </div>
+   426→      </section>
+   427→
+   428→      {/* =============================== */}
+   429→      {/* 8. OFFER SECTION */}
+   430→      {/* =============================== */}
+   431→      <section className="bg-white py-10">
+   432→        <div className="mx-auto max-w-lg px-4 text-center">
+   433→          <h2 className="mb-2 text-2xl font-extrabold text-[#e63946] md:text-3xl">
+   434→            🔥 عرض الإطلاق
+   435→          </h2>
+   436→          <div className="mb-5">
+   437→            <span className="text-4xl font-black text-[#1a1f3d] md:text-5xl">
+   438→              149 DH
+   439→            </span>
+   440→          </div>
+   441→
+   442→          <div className="mb-6 flex flex-col items-center gap-2 text-base font-medium text-[#3a4068]">
+   443→            <span>🚚 التوصيل شامل</span>
+   444→            <span>💵 الدفع عند الاستلام</span>
+   445→            <span>🇲🇦 التوصيل داخل المغرب</span>
+   446→          </div>
+   447→
+   448→          <button
+   449→            onClick={scrollToForm}
+   450→            className="w-full max-w-sm rounded-2xl bg-[#e63946] px-8 py-4 text-xl font-extrabold text-white shadow-lg transition-all hover:bg-[#c1303c] active:scale-[0.98]"
+   451→          >
+   452→            اطلب دابا
+   453→          </button>
+   454→
+   455→          <p className="mt-4 text-xs text-[#888]">
+   456→            الكمية كتختلف حسب المخزون.
+   457→          </p>
+   458→        </div>
+   459→      </section>
+   460→
+   461→      {/* =============================== */}
+   462→      {/* 9. ORDER FORM */}
+   463→      {/* =============================== */}
+   464→      <section id="order-form" className="bg-[#f0f6ff] py-10 pb-28 md:pb-10">
+   465→        <div className="mx-auto max-w-lg px-4">
+   466→          <h2 className="mb-6 text-center text-xl font-extrabold text-[#1a1f3d] md:text-2xl">
+   467→            طلبك كيحتاج غير دقيقة 👇
+   468→          </h2>
+   469→
+   470→          {submitted ? (
+   471→            <div className="rounded-2xl bg-white p-8 text-center shadow-md">
+   472→              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
+   473→                <svg
+   474→                  xmlns="http://www.w3.org/2000/svg"
+   475→                  className="h-8 w-8 text-green-600"
+   476→                  fill="none"
+   477→                  viewBox="0 0 24 24"
+   478→                  stroke="currentColor"
+   479→                  strokeWidth={2}
+   480→                >
+   481→                  <path
+   482→                    strokeLinecap="round"
+   483→                    strokeLinejoin="round"
+   484→                    d="M5 13l4 4L19 7"
+   485→                  />
+   486→                </svg>
+   487→              </div>
+   488→              <h3 className="mb-2 text-lg font-extrabold text-[#1a1f3d]">
+   489→                شكراً لك! ✅
+   490→              </h3>
+   491→              <p className="text-base text-[#3a4068]">
+   492→                تم استلام طلبك بنجاح. غادي نتصلو بيك قريباً.
+   493→              </p>
+   494→            </div>
+   495→          ) : (
+   496→            <form
+   497→              onSubmit={handleSubmit}
+   498→              className="rounded-2xl bg-white p-6 shadow-md"
+   499→            >
+   500→              <div className="mb-4">
+   501→                <label className="mb-1.5 block text-sm font-bold text-[#1a1f3d]">
+   502→                  الاسم الكامل
+   503→                </label>
+   504→                <input
+   505→                  type="text"
+   506→                  required
+   507→                  placeholder="أدخل اسمك الكامل"
+   508→                  value={formData.name}
+   509→                  onChange={(e) =>
+   510→                    setFormData({ ...formData, name: e.target.value })
+   511→                  }
+   512→                  className="w-full rounded-xl border-2 border-[#dceafb] bg-[#f8faff] px-4 py-3 text-base text-[#1a1f3d] placeholder-[#999] outline-none transition-colors focus:border-[#2d6bcf]"
+   513→                />
+   514→              </div>
+   515→
+   516→              <div className="mb-4">
+   517→                <label className="mb-1.5 block text-sm font-bold text-[#1a1f3d]">
+   518→                  رقم الهاتف
+   519→                </label>
+   520→                <input
+   521→                  type="tel"
+   522→                  required
+   523→                  placeholder="06XXXXXXXX"
+   524→                  value={formData.phone}
+   525→                  onChange={(e) =>
+   526→                    setFormData({ ...formData, phone: e.target.value })
+   527→                  }
+   528→                  className="w-full rounded-xl border-2 border-[#dceafb] bg-[#f8faff] px-4 py-3 text-base text-[#1a1f3d] placeholder-[#999] outline-none transition-colors focus:border-[#2d6bcf]"
+   529→                  dir="ltr"
+   530→                  style={{ textAlign: 'left' }}
+   531→                />
+   532→              </div>
+   533→
+   534→              <div className="mb-4">
+   535→                <label className="mb-1.5 block text-sm font-bold text-[#1a1f3d]">
+   536→                  المدينة
+   537→                </label>
+   538→                <input
+   539→                  type="text"
+   540→                  required
+   541→                  placeholder="مثلاً: الدار البيضاء"
+   542→                  value={formData.city}
+   543→                  onChange={(e) =>
+   544→                    setFormData({ ...formData, city: e.target.value })
+   545→                  }
+   546→                  className="w-full rounded-xl border-2 border-[#dceafb] bg-[#f8faff] px-4 py-3 text-base text-[#1a1f3d] placeholder-[#999] outline-none transition-colors focus:border-[#2d6bcf]"
+   547→                />
+   548→              </div>
+   549→
+   550→              <div className="mb-4">
+   551→                <label className="mb-1.5 block text-sm font-bold text-[#1a1f3d]">
+   552→                  العنوان
+   553→                </label>
+   554→                <input
+   555→                  type="text"
+   556→                  required
+   557→                  placeholder="العنوان الكامل للتوصيل"
+   558→                  value={formData.address}
+   559→                  onChange={(e) =>
+   560→                    setFormData({ ...formData, address: e.target.value })
+   561→                  }
+   562→                  className="w-full rounded-xl border-2 border-[#dceafb] bg-[#f8faff] px-4 py-3 text-base text-[#1a1f3d] placeholder-[#999] outline-none transition-colors focus:border-[#2d6bcf]"
+   563→                />
+   564→              </div>
+   565→
+   566→              <div className="mb-6">
+   567→                <label className="mb-1.5 block text-sm font-bold text-[#1a1f3d]">
+   568→                  اللون
+   569→                </label>
+   570→                <div className="flex gap-3">
+   571→                  {['أزرق', 'وردي', 'أخضر'].map((color) => (
+   572→                    <button
+   573→                      key={color}
+   574→                      type="button"
+   575→                      onClick={() =>
+   576→                        setFormData({ ...formData, color })
+   577→                      }
+   578→                      className={`flex-1 rounded-xl border-2 px-3 py-3 text-sm font-bold transition-all ${
+   579→                        formData.color === color
+   580→                          ? 'border-[#2d6bcf] bg-[#dceafb] text-[#1a1f3d]'
+   581→                          : 'border-[#dceafb] bg-[#f8faff] text-[#3a4068]'
+   582→                      }`}
+   583→                    >
+   584→                      {color}
+   585→                    </button>
+   586→                  ))}
+   587→                </div>
+   588→              </div>
+   589→
+   590→              <button
+   591→                type="submit"
+   592→                className="w-full rounded-2xl bg-[#e63946] px-8 py-4 text-xl font-extrabold text-white shadow-lg transition-all hover:bg-[#c1303c] active:scale-[0.98]"
+   593→              >
+   594→                أكد الطلب بـ 149 DH
+   595→              </button>
+   596→
+   597→              <div className="mt-4 flex flex-col items-center gap-1 text-xs text-[#888]">
+   598→                <span>💵 الأداء عند الاستلام</span>
+   599→                <span>🔒 معلوماتك كتستعمل فقط لمعالجة الطلب</span>
+   600→              </div>
+   601→            </form>
+   602→          )}
+   603→        </div>
+   604→      </section>
+   605→
+   606→      {/* =============================== */}
+   607→      {/* 10. FAQ */}
+   608→      {/* =============================== */}
+   609→      <section className="bg-white py-10">
+   610→        <div className="mx-auto max-w-lg px-4">
+   611→          <h2 className="mb-6 text-center text-xl font-extrabold text-[#1a1f3d] md:text-2xl">
+   612→            أسئلة شائعة
+   613→          </h2>
+   614→
+   615→          <div className="flex flex-col gap-4">
+   616→            <FAQItem
+   617→              question="واش ساهل التركيب؟"
+   618→              answer="نعم، كيثبت فحافة المكتب ويمكن تعدل الوضعية ديالو."
+   619→            />
+   620→            <FAQItem
+   621→              question="واش الزاوية قابلة للتعديل؟"
+   622→              answer="نعم، يمكن تعديل الزاوية حسب وضعية المكتب والاستعمال."
+   623→            />
+   624→            <FAQItem
+   625→              question="كيفاش نخلص؟"
+   626→              answer="الأداء عند الاستلام."
+   627→            />
+   628→            <FAQItem
+   629→              question="واش كتوصلو لمدينتي؟"
+   630→              answer="التوصيل متوفر داخل المغرب حسب مناطق التوصيل."
+   631→            />
+   632→            <FAQItem
+   633→              question="شنو كيجيني مع الطلب؟"
+   634→              answer="كتوصل بالمنتج كما هو موضح فالصور، حسب اللون والمخزون المتوفر."
+   635→            />
+   636→          </div>
+   637→        </div>
+   638→      </section>
+   639→
+   640→      {/* =============================== */}
+   641→      {/* 11. FINAL CTA */}
+   642→      {/* =============================== */}
+   643→      <section className="bg-[#1a1f3d] py-12">
+   644→        <div className="mx-auto max-w-lg px-4 text-center">
+   645→          <h2 className="mb-4 text-xl font-extrabold text-white md:text-2xl">
+   646→           وجد مكتب القراية ديال وليدك بطريقة أكثر تنظيمًا 📚
+   647→          </h2>
+   648→          <p className="mb-3 text-base leading-relaxed text-[#b0b8d6]">
+   649→            اطلب دابا وخلي المنتج يوصل حتى لباب دارك.
+   650→          </p>
+   651→          <div className="mb-6">
+   652→            <span className="text-3xl font-black text-white">149 DH</span>
+   653→          </div>
+   654→          <button
+   655→            onClick={scrollToForm}
+   656→            className="w-full max-w-sm rounded-2xl bg-[#e63946] px-8 py-4 text-xl font-extrabold text-white shadow-lg transition-all hover:bg-[#c1303c] active:scale-[0.98]"
+   657→          >
+   658→            اطلب دابا – الدفع عند الاستلام
+   659→          </button>
+   660→        </div>
+   661→      </section>
+   662→
+   663→      {/* =============================== */}
+   664→      {/* 12. STICKY MOBILE CTA */}
+   665→      {/* =============================== */}
+   666→      <div className="fixed bottom-0 left-0 right-0 z-50 bg-white/95 px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.1)] backdrop-blur-sm md:hidden">
+   667→        <button
+   668→          onClick={scrollToForm}
+   669→          className="w-full rounded-2xl bg-[#e63946] px-6 py-3.5 text-lg font-extrabold text-white shadow-lg transition-all active:scale-[0.98]"
+   670→        >
+   671→          بغيت نطلبو دابا
+   672→        </button>
+   673→      </div>
+   674→    </div>
+   675→  );
+   676→}
+   677→
+   678→/* FAQ Accordion Component */
+   679→function FAQItem({ question, answer }: { question: string; answer: string }) {
+   680→  const [open, setOpen] = useState(false);
+   681→
+   682→  return (
+   683→    <div className="overflow-hidden rounded-xl border border-[#e8ecf4] bg-white shadow-sm">
+   684→      <button
+   685→        onClick={() => setOpen(!open)}
+   686→        className="flex w-full items-center justify-between px-5 py-4 text-right"
+   687→      >
+   688→        <span className="text-sm font-bold text-[#1a1f3d]">{question}</span>
+   689→        <svg
+   690→          xmlns="http://www.w3.org/2000/svg"
+   691→          className={`h-5 w-5 shrink-0 text-[#2d6bcf] transition-transform ${
+   692→            open ? 'rotate-180' : ''
+   693→          }`}
+   694→          fill="none"
+   695→          viewBox="0 0 24 24"
+   696→          stroke="currentColor"
+   697→          strokeWidth={2}
+   698→        >
+   699→          <path
+   700→            strokeLinecap="round"
+   701→            strokeLinejoin="round"
+   702→            d="M19 9l-7 7-7-7"
+   703→          />
+   704→        </svg>
+   705→      </button>
+   706→      {open && (
+   707→        <div className="border-t border-[#e8ecf4] px-5 py-3">
+   708→          <p className="text-sm leading-relaxed text-[#3a4068]">{answer}</p>
+   709→        </div>
+   710→      )}
+   711→    </div>
+   712→  );
+   713→}
+   714→
