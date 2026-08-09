@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 
+const SLIDES = ['/product.png', '/gemini-1.png', '/gemini-2.png', '/gemini-3.png'];
 const PRODUCT_IMG = '/product.png';
 
 function scrollToForm() {
@@ -68,16 +69,7 @@ export default function LandingPage() {
             القابل للتعديل.
           </p>
 
-          <div className="relative mx-auto mb-4 aspect-square w-full max-w-xs overflow-hidden rounded-2xl shadow-lg">
-            <Image
-              src={PRODUCT_IMG}
-              alt="Correcteur de Posture pour Enfants – دعم مكتب القراية"
-              fill
-              className="object-cover"
-              priority
-              sizes="(max-width: 768px) 80vw, 320px"
-            />
-          </div>
+          <HeroSlider />
 
           <div className="mb-3 flex items-center justify-center gap-4">
             <span className="flex items-center gap-1.5 rounded-full bg-green-50 px-3 py-1.5 text-xs font-bold text-green-700">
@@ -297,6 +289,11 @@ export default function LandingPage() {
             <div className="relative aspect-square overflow-hidden rounded-2xl shadow-lg">
               <Image src="/gemini-2.png" alt="استعمال المنتج" fill className="object-cover" sizes="(max-width: 768px) 45vw, 200px" />
             </div>
+            <div className="col-span-2 overflow-hidden rounded-2xl shadow-lg">
+              <div className="relative aspect-[2/1] w-full">
+                <Image src="/gemini-3.png" alt="المنتج فالاستعمال اليومي" fill className="object-cover" sizes="(max-width: 768px) 90vw, 500px" />
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -386,6 +383,41 @@ export default function LandingPage() {
         >
           بغيت نطلبو دابا
         </button>
+      </div>
+    </div>
+  );
+}
+
+function HeroSlider() {
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % SLIDES.length);
+    }, 2500);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="relative mx-auto mb-4 aspect-square w-full max-w-xs overflow-hidden rounded-2xl shadow-lg">
+      {SLIDES.map((src, i) => (
+        <Image
+          key={src}
+          src={src}
+          alt={`صورة المنتج ${i + 1}`}
+          fill
+          className={`object-cover transition-opacity duration-700 ${i === current ? 'opacity-100' : 'opacity-0'}`}
+          priority={i === 0}
+          sizes="(max-width: 768px) 80vw, 320px"
+        />
+      ))}
+      <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
+        {SLIDES.map((_, i) => (
+          <span
+            key={i}
+            className={`block h-2 w-2 rounded-full transition-all ${i === current ? 'w-5 bg-white' : 'bg-white/50'}`}
+          />
+        ))}
       </div>
     </div>
   );
