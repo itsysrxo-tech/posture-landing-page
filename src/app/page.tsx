@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 
-const SLIDES = ['/product.png', '/gemini-1.png', '/gemini-2.png', '/gemini-3.png'];
+const SLIDES = ['/product.png', '/gemini-1.png', '/gemini-3.png'];
 const PRODUCT_IMG = '/product.png';
 
 function scrollToForm() {
@@ -204,7 +204,7 @@ export default function LandingPage() {
           </p>
 
           <div className="relative mx-auto mb-6 aspect-square w-full max-w-[280px] overflow-hidden rounded-2xl shadow-lg">
-            <Image src="/gemini-2.png" alt="المنتج" fill className="object-cover" sizes="280px" />
+            <Image src="/gemini-3.png" alt="المنتج" fill className="object-cover" sizes="280px" />
           </div>
 
           <div className="mb-6 flex flex-col gap-3 text-base font-semibold text-[#1a1f3d]">
@@ -287,7 +287,7 @@ export default function LandingPage() {
               <Image src="/gemini-1.png" alt="المنتج فالمكتب" fill className="object-cover" sizes="(max-width: 768px) 45vw, 200px" />
             </div>
             <div className="relative aspect-square overflow-hidden rounded-2xl shadow-lg">
-              <Image src="/gemini-2.png" alt="استعمال المنتج" fill className="object-cover" sizes="(max-width: 768px) 45vw, 200px" />
+              <Image src="/gemini-3.png" alt="استعمال المنتج" fill className="object-cover" sizes="(max-width: 768px) 45vw, 200px" />
             </div>
             <div className="col-span-2 overflow-hidden rounded-2xl shadow-lg">
               <div className="relative aspect-[2/1] w-full">
