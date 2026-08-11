@@ -19,6 +19,7 @@ export default function LandingPage() {
     address: '',
   });
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [liveCount, setLiveCount] = useState(20);
 
   useEffect(() => {
@@ -32,8 +33,21 @@ export default function LandingPage() {
     return () => clearInterval(interval);
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setLoading(true);
+    try {
+      const res = await fetch('/api/order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json();
+      console.log('Order result:', data);
+    } catch (err) {
+      console.error('Submit error:', err);
+    }
+    setLoading(false);
     setSubmitted(true);
   };
 
@@ -160,9 +174,10 @@ export default function LandingPage() {
             </div>
             <button
               type="submit"
-              className="w-full rounded-2xl bg-[#e63946] px-8 py-4 text-xl font-extrabold text-white shadow-lg transition-all hover:bg-[#c1303c] active:scale-[0.98]"
+              disabled={loading}
+              className="w-full rounded-2xl bg-[#e63946] px-8 py-4 text-xl font-extrabold text-white shadow-lg transition-all hover:bg-[#c1303c] active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              أكد الطلب بـ 149 DH
+              {loading ? 'جاري الإرسال...' : 'أكد الطلب بـ 149 DH'}
             </button>
             <div className="mt-3 flex flex-col items-center gap-1 text-xs text-[#888]">
               <span>💵 الأداء عند الاستلام</span>
