@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 
-const SLIDES = ['/product.png', '/gemini-1.png', '/gemini-3.png'];
+const SLIDES = ['/slide-1.jpeg', '/slide-2.jpeg', '/slide-3.jpeg'];
 const PRODUCT_IMG = '/product.png';
 
 function scrollToForm() {
@@ -200,7 +200,7 @@ export default function LandingPage() {
           </p>
           <div className="mx-auto overflow-hidden rounded-2xl shadow-md">
             <div className="relative aspect-[4/3] w-full bg-[#f0f6ff]">
-              <Image src="/gemini-1.png" alt="طفل مغربي كيقرا على المكتب" fill className="object-cover" sizes="(max-width: 768px) 90vw, 500px" />
+              <Image src="/slide-1.jpeg" alt="طفل مغربي كيقرا على المكتب" fill className="object-cover" sizes="(max-width: 768px) 90vw, 500px" />
             </div>
           </div>
         </div>
@@ -219,7 +219,7 @@ export default function LandingPage() {
           </p>
 
           <div className="relative mx-auto mb-6 aspect-square w-full max-w-[280px] overflow-hidden rounded-2xl shadow-lg">
-            <Image src="/gemini-3.png" alt="المنتج" fill className="object-cover" sizes="280px" />
+            <Image src="/slide-2.jpeg" alt="المنتج" fill className="object-cover" sizes="280px" />
           </div>
 
           <div className="mb-6 flex flex-col gap-3 text-base font-semibold text-[#1a1f3d]">
@@ -299,14 +299,14 @@ export default function LandingPage() {
           </p>
           <div className="grid grid-cols-2 gap-3">
             <div className="relative aspect-square overflow-hidden rounded-2xl shadow-lg">
-              <Image src="/gemini-1.png" alt="المنتج فالمكتب" fill className="object-cover" sizes="(max-width: 768px) 45vw, 200px" />
+              <Image src="/slide-1.jpeg" alt="المنتج فالمكتب" fill className="object-cover" sizes="(max-width: 768px) 45vw, 200px" />
             </div>
             <div className="relative aspect-square overflow-hidden rounded-2xl shadow-lg">
-              <Image src="/gemini-3.png" alt="استعمال المنتج" fill className="object-cover" sizes="(max-width: 768px) 45vw, 200px" />
+              <Image src="/slide-2.jpeg" alt="استعمال المنتج" fill className="object-cover" sizes="(max-width: 768px) 45vw, 200px" />
             </div>
             <div className="col-span-2 overflow-hidden rounded-2xl shadow-lg">
               <div className="relative aspect-[2/1] w-full">
-                <Image src="/gemini-3.png" alt="المنتج فالاستعمال اليومي" fill className="object-cover" sizes="(max-width: 768px) 90vw, 500px" />
+                <Image src="/slide-3.jpeg" alt="المنتج فالاستعمال اليومي" fill className="object-cover" sizes="(max-width: 768px) 90vw, 500px" />
               </div>
             </div>
           </div>
