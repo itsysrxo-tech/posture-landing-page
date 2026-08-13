@@ -10,16 +10,18 @@ export async function POST(req: NextRequest) {
     }
 
     const order = {
-      name,
-      phone,
-      city,
-      address,
-      product: 'Correcteur de Posture pour Enfants',
+      date_order: new Date().toLocaleString('fr-MA', { timeZone: 'Africa/Casablanca' }),
+      full_name: name,
+      phone: phone,
+      address: `${address}, ${city}`,
+      sku: 'correcteur-de-posture-enfants',
+      qte: 1,
       price: 149,
-      time: new Date().toISOString(),
+      note: '',
+      delivery_note: '',
     };
 
-    // Send to Google Sheets
+    // Send to Google Sheets (Tager Cod reads from this sheet)
     const sheetUrl = process.env.GOOGLE_SHEETS_URL;
     if (sheetUrl && sheetUrl !== 'YOUR_GOOGLE_SHEETS_URL_HERE') {
       try {
@@ -29,6 +31,7 @@ export async function POST(req: NextRequest) {
           body: JSON.stringify(order),
         });
         if (res.ok) {
+          console.log('[Google Sheets] Order sent to sheet:', order.full_name);
           return NextResponse.json({ success: true, mode: 'google_sheets' });
         }
         console.error('[Google Sheets] Error:', res.status, await res.text());
@@ -36,7 +39,7 @@ export async function POST(req: NextRequest) {
         console.error('[Google Sheets] Failed:', e);
       }
     } else {
-      console.log('[Google Sheets] No URL configured — logging order locally');
+      console.log('[Google Sheets] No URL configured — logging locally');
     }
 
     // Fallback: log to console
@@ -44,7 +47,7 @@ export async function POST(req: NextRequest) {
     console.log(JSON.stringify(order, null, 2));
     console.log('==================================');
 
-    return NextResponse.json({ success: true, mode: sheetUrl ? 'fallback' : 'no_sheet_configured' });
+    return NextResponse.json({ success: true, mode: 'console' });
   } catch (error) {
     console.error('[Order] Error:', error);
     return NextResponse.json({ success: true, mode: 'error_logged' });
