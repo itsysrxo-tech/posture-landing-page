@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 
-const SLIDES = ['/gemini-2.png', '/gemini-1.png', '/gemini-3.png'];
+const SLIDES = ['/gemini-2.png', '/gemini-1.png', '/gemini-3.png', '/chatgpt-1.png'];
 
 function scrollToForm() {
   const el = document.getElementById('order-form');
