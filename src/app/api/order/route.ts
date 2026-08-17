@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
       full_name: name,
       phone: phone,
       address: `${address}, ${city}`,
-      sku: 'correcteur-de-posture-enfants',
+      sku: 'correcteur-de-posture-2',
       qte: 1,
       price: 149,
       note: '',
