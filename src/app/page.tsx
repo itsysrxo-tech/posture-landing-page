@@ -43,6 +43,10 @@ export default function LandingPage() {
       });
       const data = await res.json();
       console.log('Order result:', data);
+      // Facebook Pixel Lead event
+      if (typeof window !== 'undefined' && (window as any).fbq) {
+        (window as any).fbq('track', 'Lead', { value: 149, currency: 'MAD' });
+      }
     } catch (err) {
       console.error('Submit error:', err);
     }
